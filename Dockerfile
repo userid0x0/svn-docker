@@ -1,5 +1,5 @@
 # Alpine Linux with s6 service management
-FROM ghcr.io/linuxserver/baseimage-alpine:3.24
+FROM ghcr.io/linuxserver/baseimage-alpine:3.25
 
 # Install Apache2 and other stuff needed to access svn via WebDav
 # Install svn
@@ -10,9 +10,9 @@ FROM ghcr.io/linuxserver/baseimage-alpine:3.24
 RUN apk add --no-cache apache2 apache2-ctl apache2-utils apache2-webdav mod_dav_svn \
 	&& apk add --no-cache subversion subversion-libs subversion-tools \
 	&& apk add --no-cache wget unzip \
-	&& apk add --no-cache php83 php83-apache2 php83-session php83-json php83-ldap php83-xml \
+	&& apk add --no-cache php85 php85-apache2 php85-session php85-json php85-ldap php85-xml \
 	&& sed -i "\#Directory \"/var/www/localhost/htdocs#,\#Directory# s#AllowOverride None#AllowOverride All#g" /etc/apache2/httpd.conf \
-	&& sed -i 's/;extension=ldap/extension=ldap/' /etc/php83/php.ini \
+	&& sed -i 's/;extension=ldap/extension=ldap/' /etc/php85/php.ini \
 	&& deluser apache \
 	&& deluser svn && delgroup svnusers \
 	&& sed -i 's/^User.*/User abc/' /etc/apache2/httpd.conf \
@@ -30,7 +30,7 @@ RUN ln -s /opt/svnadmin /var/www/localhost/htdocs/svnadmin \
 
 # Prepare WebSVN
 ADD --chown=abc:abc \
-	https://github.com/websvnphp/websvn.git#2.8.7 \
+	https://github.com/websvnphp/websvn.git#2.9.1 \
 	/opt/websvn
 
 # Prepare ReposStyle XSLT
